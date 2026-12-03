@@ -1,71 +1,49 @@
-# Łąka Kwietna
+# Klient Unity
 
-Sieciowa wersja gry planszowej „Łąka Kwietna” dla 2–5 graczy: gra w przeglądarce (Unity WebGL) i autorytatywny serwer ASP.NET Core SignalR, który trzyma stan partii w pamięci. Projekt realizowany w ramach pracy inżynierskiej.
+Projekt Unity 6 (6000.6.7f1) gry „Łąka Kwietna”. Jest budowany jako WebGL. Serwer udostępnia pliki gry pod swoim adresem, a gra łączy się z serwerem, z którego wczytała stronę. Uruchomienie serwera i grę w sieci lokalnej opisuje [README w katalogu głównym](../README.md).
 
-## Struktura
+## Budowanie
 
-| Katalog | Zawartość |
-|---|---|
-| `data/content/` | Zawartość gry w JSON: parametry, kafelki, karty celów, cele osobiste |
-| `src/LakaKwietna.Core/` | Wspólna biblioteka reguł gry (netstandard2.1, C# 9), używana przez serwer i klienta Unity |
-| `src/LakaKwietna.Contracts/` | Kontrakt komunikacji: interfejsy huba SignalR i DTO |
-| `src/LakaKwietna.Server/` | Serwer autorytatywny ASP.NET Core (.NET 9): hub SignalR, sesje i lobby, limity partii |
-| `tests/LakaKwietna.Tests/` | Testy xUnit: jednostkowe i integracyjne (serwer w pamięci, klient SignalR) |
-| `client/` | Projekt Unity 6 budowany jako WebGL: cała gra w przeglądarce (menu, lobby, rozgrywka, wyniki), scena testowa `Plansza` i test połączenia z serwerem `TestPolaczenia` |
-
-## Wymagania
-
-- .NET SDK 9
-- Unity 6000.6.7f1 z modułem Web Build Support (do klienta)
-
-## Jak uruchomić grę
-
-1. Zbuduj biblioteki wspólne i uruchom testy. `dotnet build` kopiuje też biblioteki `LakaKwietna.Core.dll` i `LakaKwietna.Contracts.dll` do projektu Unity, dlatego trzeba go wykonać przed pierwszym otwarciem `client/` w Unity:
-
-   ```bash
-   dotnet build
-   dotnet test
-   ```
-
-2. W Unity Hub wybierz *Add → Add project from disk* i wskaż katalog `client/`.
-3. W edytorze Unity wybierz menu *Łąka Kwietna → Zbuduj grę (WebGL)*. Build trwa kilka minut i trafia do `src/LakaKwietna.Server/wwwroot`. Budowanie z linii poleceń opisuje [client/README.md](client/README.md).
-4. Uruchom serwer:
-
-   ```bash
-   dotnet run --project src/LakaKwietna.Server
-   ```
-
-5. Otwórz `http://localhost:5276` w przeglądarce. Wpisz nazwę, wybierz liczbę graczy i kliknij *Utwórz grę*. Pozostali gracze otwierają ten sam adres, wpisują kod gry i klikają *Dołącz*, a gospodarz klika *Rozpocznij grę*. Każda karta przeglądarki to osobny gracz, więc do próby wystarczą dwie karty.
-
-## Serwer
-
-Serwer przy starcie wczytuje i sprawdza dane z `data/content/`, a potem nasłuchuje na `http://localhost:5276`:
-
-| Adres | Co jest pod nim |
-|---|---|
-| `/hubs/game` | hub SignalR gry |
-| `/health` | stan serwera: wczytane dane, liczba partii i ich limit |
-| `/` | gra WebGL, jeśli jej pliki są w `src/LakaKwietna.Server/wwwroot` (albo w katalogu z ustawienia `WebGL:Path`); build: [client/README.md](client/README.md) |
-
-Limity sesji (20 partii, 15 minut bezczynności), katalog gry i dozwolone adresy CORS ustawia się w `src/LakaKwietna.Server/appsettings.json`.
-
-## Gra w sieci lokalnej
-
-Domyślnie serwer przyjmuje tylko połączenia z tego samego komputera. Żeby grali inni w tej samej sieci (ten sam router):
-
-1. Zbuduj grę WebGL (pliki muszą być w `src/LakaKwietna.Server/wwwroot`, patrz [client/README.md](client/README.md)).
-2. Uruchom serwer w profilu `siec`, który nasłuchuje na wszystkich kartach sieciowych:
-
-   ```bash
-   dotnet run --project src/LakaKwietna.Server --launch-profile siec
-   ```
-
-3. Za pierwszym razem odblokuj port 5276 w Zaporze Windows. Windows zwykle sam o to pyta (zaznacz „Sieci prywatne”); można też dodać regułę w PowerShellu uruchomionym jako administrator:
+1. `dotnet build` w katalogu głównym kopiuje `LakaKwietna.Core.dll` i `LakaKwietna.Contracts.dll` do `Assets/Plugins/LakaKwietna/`. Trzeba go uruchomić przed pierwszym otwarciem projektu i po każdej zmianie w `src/LakaKwietna.Core`. Jeśli edytor trzyma plik, zamknij Unity i zbuduj jeszcze raz.
+2. W Unity Hub: *Add → Add project from disk*, katalog `client/`.
+3. Menu *Łąka Kwietna → Zbuduj grę (WebGL)*. Można też z linii poleceń, przy zamkniętym edytorze (kilka minut):
 
    ```powershell
-   New-NetFirewallRule -DisplayName "Laka Kwietna 5276" -Direction Inbound -Protocol TCP -LocalPort 5276 -Action Allow -Profile Private
+   & 'D:\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe' -batchmode -quit -projectPath client -buildTarget WebGL `
+     -executeMethod LakaKwietna.Client.EditorTools.WebGlBuild.BuildGame -logFile unity-build.log
    ```
 
-4. Sprawdź adres IP komputera (`ipconfig`, wiersz „Adres IPv4”, np. `192.168.1.23`). Gracze otwierają w przeglądarce `http://192.168.1.23:5276`, a na tym komputerze dalej działa `http://localhost:5276`.
+Build trafia do `src/LakaKwietna.Server/wwwroot` (katalog jest w `.gitignore`).
 
-Gra łączy się z serwerem, z którego wczytała stronę, więc nie trzeba jej przebudowywać. Przez zwykłe `http` pod adresem innym niż `localhost` przeglądarka nie pozwala kopiować do schowka, więc przycisk kopiowania kodu albo linku w lobby nie zadziała; kod gry wystarczy przepisać. Sieć musi być oznaczona w Windows jako prywatna; w sieciach publicznych (np. uczelniana Wi-Fi z izolacją klientów) urządzenia często nie widzą się nawzajem. Do gry przez internet potrzebny jest tunel albo serwer z HTTPS.
+W trybie *Play* w edytorze gra nie połączy się z serwerem, bo połączenie idzie przez JavaScript przeglądarki.
+
+## Rozgrywka
+
+- **Menu i lobby.** Gracz podaje nazwę, tworzy grę dla 2–5 osób albo dołącza kodem. W lobby można skopiować kod albo link z wpisanym kodem. Gospodarz rozpoczyna grę.
+- **Tura.** Gracz może najpierw wymienić pole sklepu, oddając wolnego owada. Potem bierze kafelek ze sklepu i kładzie go na podświetlonym polu łąki. Może też zwabić owady w zielonej obwódce i zapylić jeden kwiat. *Zatwierdź turę* wysyła ruch do serwera, a *Cofnij* go cofa. Jeśli serwer odrzuci turę, ruch zostaje na ekranie razem z opisem błędu.
+- **Widok.** Lewy przycisk myszy wykonuje akcję, prawy lub środkowy przesuwa łąkę, a kółko ją przybliża. Kliknięcie gracza na liście pokazuje jego łąkę. Cele osobiste wszystkich graczy są jawne.
+- **Wyniki.** Ekran wyników pokazuje ranking z podziałem punktów i końcową łąkę wybranego gracza.
+- **Zerwane połączenie.** Token gracza jest zapisany w karcie przeglądarki. Gra co 2 sekundy próbuje wrócić do partii, a po odświeżeniu strony wraca sama.
+
+Czcionka WebGL nie ma półpauzy ani wielokropka, dlatego teksty używają łącznika i trzech kropek.
+
+## Sceny pomocnicze
+
+| Scena | Do czego służy |
+|---|---|
+| `Plansza` | Tura na łące i sklepie bez serwera, w trybie *Play*, z tymi samymi regułami co serwer. Z menu *Łąka Kwietna* można odtworzyć scenę i zapisać podgląd planszy do PNG. |
+| `TestPolaczenia` | Sprawdza połączenie WebGL z serwerem. Dwóch graczy na jednej stronie tworzy grę, dołącza, startuje i rozgrywa turę, a wynik każdego kroku widać na ekranie i w konsoli przeglądarki. Build: *Łąka Kwietna → Zbuduj test połączenia (WebGL)*. |
+
+## Kod
+
+| Miejsce | Zawartość |
+|---|---|
+| `Assets/Scripts/Game/` | Gra: ekrany w IMGUI (`GameApp`), wygląd interfejsu (`Ui`), połączenie i kopia stanu (`GameClient`), plan tury sprawdzany regułami z Core (`TurnPlanner`), dostęp do przeglądarki (`BrowserTools`) |
+| `Assets/Scripts/Board/` | Rysowanie łąki i sklepu (`MeadowView`, `ShopView`), układ heksów, kolory, sprite'y i scena `Plansza` (`BoardSandbox`) |
+| `Assets/Scripts/Network/` | Hub SignalR przez wtyczkę JavaScript (`HubBridge`, `GameConnection`), JSON (`HubJson`), test połączenia |
+| `Assets/Plugins/WebGL/` | Wtyczki `.jslib`: klient `@microsoft/signalr`, `sessionStorage` i schowek |
+| `Assets/WebGLTemplates/LakaKwietna/` | Strona gry i `signalr.min.js` 9.0.19 (licencja MIT) |
+| `Assets/Editor/` | Polecenia menu *Łąka Kwietna*: tworzenie scen i build WebGL |
+| `Assets/Resources/Insects/`, `ArtSource/Insects/` | Ikony owadów (PNG) i ich źródła SVG z frontendu prototypu |
+| `Assets/link.xml` | Chroni biblioteki Core i Contracts przed usunięciem kodu przy buildzie |
+
