@@ -1,0 +1,12 @@
+{
+  "flowerColors": [
+    { "id": "yellow", "name": "Żółty", "uiColor": "#E8C33A" },
+    { "id": "blue", "name": "Niebieski", "uiColor": "#7C86C9" },
+    { "id": "pink", "name": "Różowy", "uiColor": "#D99AB6" }
+  ],
+  "insectTypes": [
+    { "id": "bee", "name": "Pszczoła", "uiColor": "#F5C518" },
+    { "id": "beetle", "name": "Żuk", "uiColor": "#5DAA5A" },
+    { "id": "butterfly", "name": "Motyl", "uiColor": "#F07FB2" }
+  ]
+}

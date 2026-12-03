@@ -1,0 +1,9 @@
+<!--
+  Ochrona kodu przed usunięciem przy budowaniu (managed code stripping, IL2CPP).
+  Obiekty DTO (Contracts) i opisy kart w stanie gry (Core: GoalCardDefinition, PersonalGoalDefinition) są tworzone
+  i wypełniane przez Newtonsoft.Json przez refleksję, więc kompilator nie widzi, że ich konstruktory i właściwości są używane.
+-->
+<linker>
+  <assembly fullname="LakaKwietna.Contracts" preserve="all" />
+  <assembly fullname="LakaKwietna.Core" preserve="all" />
+</linker>

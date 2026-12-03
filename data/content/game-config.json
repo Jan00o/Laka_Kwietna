@@ -1,0 +1,21 @@
+{
+  "rounds": 12,
+  "minPlayers": 2,
+  "maxPlayers": 5,
+  "boardRadius": 12,
+  "maxPollinationsPerTurn": 1,
+  "shopSwapsPerTurn": null,
+  "goalCardsPerElement": 1,
+  "shop": {
+    "fieldCount": 3,
+    "slotsPerField": 3,
+    "insectCosts": [
+      [2, 1, 1],
+      [1, 2, 1],
+      [1, 1, 2]
+    ]
+  },
+  "tilePool": {
+    "surplusFactor": 1.25
+  }
+}

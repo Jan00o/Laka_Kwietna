@@ -1,0 +1,179 @@
+{
+  "personalGoals": [
+    {
+      "id": "example-chain-4",
+      "name": "Przykład: ciąg 4 owadów",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "butterfly", "flower": "yellow" },
+        { "q": 0, "r": 1, "insect": "butterfly", "flower": "blue" },
+        { "q": 0, "r": 2, "insect": "beetle", "flower": "pink" },
+        { "q": 0, "r": 3, "insect": "beetle", "flower": "yellow" }
+      ],
+      "pointsFull": 10,
+      "pointsMissingOne": 5
+    },
+    {
+      "id": "example-chain-3",
+      "name": "Przykład: ciąg 3 owadów",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "bee", "flower": "pink" },
+        { "q": 0, "r": 1, "insect": "butterfly", "flower": "yellow" },
+        { "q": 0, "r": 2, "insect": "beetle", "flower": "blue" }
+      ],
+      "pointsFull": 5,
+      "pointsMissingOne": 2
+    },
+    {
+      "id": "example-rhombus-4",
+      "name": "Przykład: romb 4 owadów",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "butterfly", "flower": "blue" },
+        { "q": 1, "r": 0, "insect": "butterfly", "flower": "pink" },
+        { "q": 0, "r": 1, "insect": "beetle", "flower": "yellow" },
+        { "q": 1, "r": 1, "insect": "bee", "flower": "pink" }
+      ],
+      "pointsFull": 10,
+      "pointsMissingOne": 5
+    },
+    {
+      "id": "example-triangle-3",
+      "name": "Przykład: trójkąt 3 owadów",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "butterfly", "flower": "pink" },
+        { "q": 1, "r": 0, "insect": "butterfly", "flower": "yellow" },
+        { "q": 0, "r": 1, "insect": "bee", "flower": "blue" }
+      ],
+      "pointsFull": 5,
+      "pointsMissingOne": 2
+    },
+    {
+      "id": "example-bend-3-bees",
+      "name": "Przykład: zakręt 3 pszczół",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "bee", "flower": "yellow" },
+        { "q": 1, "r": 0, "insect": "bee", "flower": "blue" },
+        { "q": 1, "r": 1, "insect": "bee", "flower": "pink" }
+      ],
+      "pointsFull": 5,
+      "pointsMissingOne": 2
+    },
+    {
+      "id": "example-triangle-3-beetles",
+      "name": "Przykład: trójkąt 3 żuków",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "beetle", "flower": "blue" },
+        { "q": 1, "r": 0, "insect": "beetle", "flower": "pink" },
+        { "q": 0, "r": 1, "insect": "beetle", "flower": "yellow" }
+      ],
+      "pointsFull": 5,
+      "pointsMissingOne": 2
+    },
+    {
+      "id": "example-line-3-butterflies",
+      "name": "Przykład: ciąg 3 motyli",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "butterfly", "flower": "pink" },
+        { "q": 1, "r": 0, "insect": "butterfly", "flower": "blue" },
+        { "q": 2, "r": 0, "insect": "butterfly", "flower": "yellow" }
+      ],
+      "pointsFull": 5,
+      "pointsMissingOne": 2
+    },
+    {
+      "id": "example-bend-3-mixed",
+      "name": "Przykład: zakręt 3 różnych owadów",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "beetle", "flower": "yellow" },
+        { "q": 0, "r": 1, "insect": "bee", "flower": "blue" },
+        { "q": -1, "r": 2, "insect": "butterfly", "flower": "pink" }
+      ],
+      "pointsFull": 5,
+      "pointsMissingOne": 2
+    },
+    {
+      "id": "example-triangle-3-mixed",
+      "name": "Przykład: trójkąt 3 różnych owadów",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "bee", "flower": "yellow" },
+        { "q": 1, "r": -1, "insect": "butterfly", "flower": "blue" },
+        { "q": 1, "r": 0, "insect": "beetle", "flower": "pink" }
+      ],
+      "pointsFull": 5,
+      "pointsMissingOne": 2
+    },
+    {
+      "id": "example-hook-4",
+      "name": "Przykład: hak 4 owadów",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "bee", "flower": "yellow" },
+        { "q": 1, "r": 0, "insect": "bee", "flower": "pink" },
+        { "q": 2, "r": 0, "insect": "butterfly", "flower": "blue" },
+        { "q": 2, "r": 1, "insect": "butterfly", "flower": "yellow" }
+      ],
+      "pointsFull": 10,
+      "pointsMissingOne": 5
+    },
+    {
+      "id": "example-trapezoid-4",
+      "name": "Przykład: trapez 4 owadów",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "beetle", "flower": "blue" },
+        { "q": 1, "r": 0, "insect": "bee", "flower": "yellow" },
+        { "q": 2, "r": 0, "insect": "beetle", "flower": "pink" },
+        { "q": 1, "r": 1, "insect": "butterfly", "flower": "pink" }
+      ],
+      "pointsFull": 10,
+      "pointsMissingOne": 5
+    },
+    {
+      "id": "example-propeller-4",
+      "name": "Przykład: śmigło 4 owadów",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "bee", "flower": "pink" },
+        { "q": 1, "r": 0, "insect": "butterfly", "flower": "yellow" },
+        { "q": -1, "r": 1, "insect": "beetle", "flower": "blue" },
+        { "q": 0, "r": -1, "insect": "butterfly", "flower": "blue" }
+      ],
+      "pointsFull": 10,
+      "pointsMissingOne": 5
+    },
+    {
+      "id": "example-wave-4",
+      "name": "Przykład: fala 4 owadów",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "butterfly", "flower": "pink" },
+        { "q": 1, "r": 0, "insect": "beetle", "flower": "yellow" },
+        { "q": 2, "r": -1, "insect": "butterfly", "flower": "blue" },
+        { "q": 3, "r": -1, "insect": "beetle", "flower": "pink" }
+      ],
+      "pointsFull": 10,
+      "pointsMissingOne": 5
+    },
+    {
+      "id": "example-arc-4",
+      "name": "Przykład: łuk 4 owadów",
+      "isExample": true,
+      "cells": [
+        { "q": 0, "r": 0, "insect": "beetle", "flower": "yellow" },
+        { "q": 1, "r": 0, "insect": "bee", "flower": "blue" },
+        { "q": 2, "r": -1, "insect": "bee", "flower": "pink" },
+        { "q": 2, "r": -2, "insect": "beetle", "flower": "blue" }
+      ],
+      "pointsFull": 10,
+      "pointsMissingOne": 5
+    }
+  ]
+}

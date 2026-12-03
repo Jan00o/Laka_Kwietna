@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 560 560" width="256" height="256">
+  <!-- Źródło: beetle.svg z frontendu prototypu (game/src/assets/minimalist-insects-svg).
+       Białe nacięcia są tu maską, więc w PNG są przezroczyste. -->
+  <mask id="cuts" maskUnits="userSpaceOnUse" x="-24" y="-24" width="560" height="560">
+    <rect x="-24" y="-24" width="560" height="560" fill="#ffffff"/>
+    <g fill="#000000">
+    <path d="M251 210 H261 V431 H251Z"/>
+    <path d="M175 230 C213 248 299 248 337 230 L334 249 C295 269 217 269 178 249Z"/>
+    <path d="M205 150 C234 159 278 159 307 150 L302 170 C276 181 236 181 210 170Z"/>
+    </g>
+  </mask>
+  <g fill="#000000" mask="url(#cuts)">
+    <!-- horns / antennae -->
+    <path d="M222 110 C195 76 173 58 150 52 C141 50 140 39 149 37 C180 40 209 65 239 101Z"/>
+    <path d="M290 110 C317 76 339 58 362 52 C371 50 372 39 363 37 C332 40 303 65 273 101Z"/>
+
+    <!-- legs -->
+    <path d="M195 201 C141 184 105 164 76 132 L63 144 C94 182 135 207 190 226Z"/>
+    <path d="M317 201 C371 184 407 164 436 132 L449 144 C418 182 377 207 322 226Z"/>
+    <path d="M185 271 C132 281 92 302 55 336 L68 350 C102 320 139 302 190 292Z"/>
+    <path d="M327 271 C380 281 420 302 457 336 L444 350 C410 320 373 302 322 292Z"/>
+    <path d="M195 348 C159 388 133 421 103 456 L119 466 C147 431 174 397 210 360Z"/>
+    <path d="M317 348 C353 388 379 421 409 456 L393 466 C365 431 338 397 302 360Z"/>
+
+    <!-- head and thorax -->
+    <ellipse cx="256" cy="122" rx="42" ry="38"/>
+    <path d="M178 158
+             C178 118 334 118 334 158
+             L323 230
+             C292 246 220 246 189 230Z"/>
+
+    <!-- elytra / abdomen -->
+    <path d="M155 226
+             C164 192 348 192 357 226
+             C376 300 331 438 256 438
+             C181 438 136 300 155 226Z"/>
+  </g>
+</svg>

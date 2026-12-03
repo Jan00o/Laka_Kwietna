@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Kontrakt komunikacji klient-serwer: interfejsy huba SignalR i obiekty DTO.
+    Te same ograniczenia co w LakaKwietna.Core, bo biblioteka trafia do klienta Unity.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>LakaKwietna.Contracts</RootNamespace>
+    <CopyToUnity>true</CopyToUnity>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LakaKwietna.Core\LakaKwietna.Core.csproj" />
+  </ItemGroup>
+
+</Project>

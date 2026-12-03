@@ -1,0 +1,146 @@
+{
+  "goalCards": [
+    {
+      "id": "bee-longest-chain",
+      "name": "Najdłuższy ciąg",
+      "description": "Liczba pszczół w najdłuższym ciągu: każda kolejna pszczoła sąsiaduje z poprzednią, a ciąg idzie prosto albo skręca o 60°.",
+      "target": { "insect": "bee" },
+      "pattern": { "type": "chain" },
+      "scoring": [
+        { "min": 2, "max": 3, "points": 1 },
+        { "min": 4, "max": 5, "points": 3 },
+        { "min": 6, "max": 7, "points": 5 },
+        { "min": 8, "max": 9, "points": 8 },
+        { "min": 10, "max": 11, "points": 11 },
+        { "min": 12, "points": 14 }
+      ],
+      "sources": ["zdjęcie gry", "prototyp: CelWorkerBeesReturn"]
+    },
+    {
+      "id": "beetle-most-triples",
+      "name": "Najwięcej trójek",
+      "description": "Największa liczba rozłącznych trójek połączonych żuków (dowolny kształt).",
+      "target": { "insect": "beetle" },
+      "pattern": { "type": "triples" },
+      "scoring": [
+        { "min": 1, "max": 1, "points": 2 },
+        { "min": 2, "max": 2, "points": 4 },
+        { "min": 3, "max": 3, "points": 7 },
+        { "min": 4, "max": 4, "points": 10 },
+        { "min": 5, "max": 5, "points": 14 },
+        { "min": 6, "points": 18 }
+      ],
+      "sources": ["zdjęcie gry"]
+    },
+    {
+      "id": "butterfly-most-pairs",
+      "name": "Najwięcej par",
+      "description": "Największa liczba rozłącznych par sąsiadujących motyli.",
+      "target": { "insect": "butterfly" },
+      "pattern": { "type": "pairs" },
+      "scoring": [
+        { "min": 1, "max": 1, "points": 1 },
+        { "min": 2, "max": 2, "points": 2 },
+        { "min": 3, "max": 3, "points": 4 },
+        { "min": 4, "max": 4, "points": 6 },
+        { "min": 5, "max": 5, "points": 8 },
+        { "min": 6, "points": 11 }
+      ],
+      "sources": ["zdjęcie gry", "prototyp: CelButterflyDance"]
+    },
+    {
+      "id": "yellow-one-line",
+      "name": "Najwięcej w jednej linii",
+      "description": "Liczba żółtych kwiatów w najdłuższym odcinku leżącym bez przerwy na jednej prostej.",
+      "target": { "flower": "yellow" },
+      "pattern": { "type": "straightLine" },
+      "scoring": [
+        { "min": 2, "max": 3, "points": 1 },
+        { "min": 4, "max": 5, "points": 3 },
+        { "min": 6, "max": 7, "points": 6 },
+        { "min": 8, "max": 9, "points": 9 },
+        { "min": 10, "max": 11, "points": 13 },
+        { "min": 12, "points": 17 }
+      ],
+      "sources": ["zdjęcie gry"]
+    },
+    {
+      "id": "blue-three-neighbours",
+      "name": "Najwięcej sąsiadujących z co najmniej 3 kwiatkami",
+      "description": "Liczba niebieskich kwiatów, które sąsiadują z co najmniej 3 innymi niebieskimi kwiatami.",
+      "target": { "flower": "blue" },
+      "pattern": { "type": "neighborsAtLeast", "count": 3 },
+      "scoring": [
+        { "min": 2, "max": 3, "points": 1 },
+        { "min": 4, "max": 5, "points": 3 },
+        { "min": 6, "max": 7, "points": 5 },
+        { "min": 8, "max": 9, "points": 8 },
+        { "min": 10, "max": 11, "points": 12 },
+        { "min": 12, "points": 16 }
+      ],
+      "sources": ["zdjęcie gry"]
+    },
+    {
+      "id": "pink-separate-groups",
+      "name": "Najwięcej niesąsiadujących ze sobą grup",
+      "description": "Liczba rozdzielonych grup różowych kwiatów (grupa to co najmniej jeden kwiat).",
+      "target": { "flower": "pink" },
+      "pattern": { "type": "groupCount" },
+      "scoring": [
+        { "min": 2, "max": 3, "points": 2 },
+        { "min": 4, "max": 5, "points": 5 },
+        { "min": 6, "max": 7, "points": 8 },
+        { "min": 8, "points": 12 }
+      ],
+      "sources": ["zdjęcie gry", "prototyp: CelFlowerMosaic"]
+    },
+    {
+      "id": "blue-most-pairs",
+      "name": "Najwięcej par",
+      "description": "Największa liczba rozłącznych par sąsiadujących niebieskich kwiatów.",
+      "target": { "flower": "blue" },
+      "pattern": { "type": "pairs" },
+      "scoring": [
+        { "min": 1, "max": 1, "points": 1 },
+        { "min": 2, "max": 2, "points": 3 },
+        { "min": 3, "max": 3, "points": 5 },
+        { "min": 4, "max": 4, "points": 8 },
+        { "min": 5, "max": 5, "points": 12 },
+        { "min": 6, "points": 16 }
+      ],
+      "sources": ["prototyp: CelFlowerBeds"]
+    },
+    {
+      "id": "yellow-longest-chain",
+      "name": "Najdłuższy ciąg",
+      "description": "Liczba żółtych kwiatów w najdłuższym ciągu: każdy kolejny kwiat sąsiaduje z poprzednim, a ciąg idzie prosto albo skręca o 60°.",
+      "target": { "flower": "yellow" },
+      "pattern": { "type": "chain" },
+      "scoring": [
+        { "min": 2, "max": 3, "points": 1 },
+        { "min": 4, "max": 5, "points": 3 },
+        { "min": 6, "max": 7, "points": 5 },
+        { "min": 8, "max": 9, "points": 8 },
+        { "min": 10, "max": 11, "points": 12 },
+        { "min": 12, "points": 16 }
+      ],
+      "sources": ["prototyp: CelFlowerBelt"]
+    },
+    {
+      "id": "beetle-separate-groups",
+      "name": "Najwięcej niesąsiadujących ze sobą grup",
+      "description": "Liczba rozdzielonych grup żuków (grupa to co najmniej jeden żuk).",
+      "target": { "insect": "beetle" },
+      "pattern": { "type": "groupCount" },
+      "scoring": [
+        { "min": 2, "max": 3, "points": 1 },
+        { "min": 4, "max": 5, "points": 3 },
+        { "min": 6, "max": 7, "points": 5 },
+        { "min": 8, "max": 9, "points": 7 },
+        { "min": 10, "max": 11, "points": 10 },
+        { "min": 12, "points": 14 }
+      ],
+      "sources": ["prototyp: CelScatteredGatherers"]
+    }
+  ]
+}

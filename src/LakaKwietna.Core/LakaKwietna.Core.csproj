@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Wspólna biblioteka reguł gry. Używają jej serwer i klient Unity, dlatego:
+    - netstandard2.1 (poziom zgodności API w Unity),
+    - C# 9 (najwyższa wersja języka obsługiwana przez kompilator Unity),
+    - brak zależności od pakietów NuGet.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>LakaKwietna.Core</RootNamespace>
+    <CopyToUnity>true</CopyToUnity>
+  </PropertyGroup>
+
+</Project>

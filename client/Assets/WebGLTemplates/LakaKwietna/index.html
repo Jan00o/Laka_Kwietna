@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: {{{ BACKGROUND_COLOR }}}; }
+      #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+      #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+                 font: 18px sans-serif; color: #f2f2f2; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">Wczytywanie gry…</div>
+    <!-- Klient SignalR dla JavaScriptu (@microsoft/signalr 9.0.19, licencja MIT: signalr.LICENSE.txt).
+         Udostępnia obiekt signalR, z którego korzysta wtyczka Assets/Plugins/WebGL/SignalRBridge.jslib. -->
+    <script src="signalr.min.js"></script>
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      var loading = document.querySelector("#loading");
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_WASM
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      }, function (progress) {
+        loading.textContent = "Wczytywanie gry… " + Math.round(progress * 100) + "%";
+      }).then(function (unityInstance) {
+        loading.remove();
+        window.unityInstance = unityInstance;
+      }).catch(function (message) {
+        loading.textContent = "Nie udało się uruchomić gry: " + message;
+      });
+    </script>
+  </body>
+</html>

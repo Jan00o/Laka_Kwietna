@@ -1,0 +1,22 @@
+<Project>
+
+  <!--
+    Projekty z właściwością CopyToUnity=true są po zbudowaniu kopiowane do klienta Unity
+    (client/Assets/Plugins/LakaKwietna). Katalog jest w .gitignore, bo zawiera wynik kompilacji.
+    Kopiowanie pomija się, jeśli projekt Unity nie istnieje; błąd kopiowania (np. plik zablokowany
+    przez otwarty edytor) jest tylko ostrzeżeniem.
+  -->
+  <Target Name="CopyToUnityPlugins"
+          AfterTargets="Build"
+          Condition="'$(CopyToUnity)' == 'true' And Exists('$(MSBuildThisFileDirectory)..\client\Assets')">
+    <PropertyGroup>
+      <UnityPluginDir>$(MSBuildThisFileDirectory)..\client\Assets\Plugins\LakaKwietna</UnityPluginDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(UnityPluginDir)" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb"
+          DestinationFolder="$(UnityPluginDir)"
+          SkipUnchangedFiles="true"
+          ContinueOnError="WarnAndContinue" />
+  </Target>
+
+</Project>

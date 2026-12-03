@@ -1,0 +1,13 @@
+{
+  "tileKinds": [
+    { "id": "yellow-bee", "color": "yellow", "symbol": "bee" },
+    { "id": "yellow-beetle", "color": "yellow", "symbol": "beetle" },
+    { "id": "yellow-butterfly", "color": "yellow", "symbol": "butterfly" },
+    { "id": "blue-bee", "color": "blue", "symbol": "bee" },
+    { "id": "blue-beetle", "color": "blue", "symbol": "beetle" },
+    { "id": "blue-butterfly", "color": "blue", "symbol": "butterfly" },
+    { "id": "pink-bee", "color": "pink", "symbol": "bee" },
+    { "id": "pink-beetle", "color": "pink", "symbol": "beetle" },
+    { "id": "pink-butterfly", "color": "pink", "symbol": "butterfly" }
+  ]
+}
