@@ -48,10 +48,7 @@ Każda karta przeglądarki to osobny gracz, więc grę można wypróbować samem
    dotnet run --project src/LakaKwietna.Server --launch-profile siec
    ```
 
-2. Gdy Windows zapyta o zaporę, zezwól na dostęp w sieciach prywatnych.
-3. Sprawdź adres IP komputera z serwerem (`ipconfig`, wiersz „Adres IPv4”). Pozostali gracze otwierają **http://ADRES-IP:5276**, np. http://192.168.1.23:5276.
-
-W sieciach publicznych, np. uczelnianym Wi-Fi, komputery często się nie widzą. Przez adres inny niż `localhost` nie działa też przycisk kopiowania kodu, więc kod gry trzeba przepisać.
+2. Sprawdź adres IP komputera z serwerem (`ipconfig`, wiersz „Adres IPv4”). Pozostali gracze otwierają **http://ADRES-IP:5276**, np. http://192.168.1.23:5276.
 
 ## Testy
 
