@@ -8,7 +8,7 @@ Sieciowa wersja gry planszowej „Łąka Kwietna” dla 2–5 graczy, powstała 
 - [Unity Hub](https://unity.com/download) z edytorem **Unity 6000.6.7f1** i modułem **Web Build Support**
 - przeglądarka Chrome, Edge albo Firefox
 
-## Uruchomienie
+## Przygotowanie (tylko za pierwszym razem)
 
 Pliki gry WebGL nie są w repozytorium, więc za pierwszym razem trzeba je zbudować w Unity.
 
@@ -22,33 +22,44 @@ Pliki gry WebGL nie są w repozytorium, więc za pierwszym razem trzeba je zbudo
 
 2. W Unity Hub wybierz *Add → Add project from disk* i wskaż katalog `client`. Pierwsze otwarcie trwa kilka minut.
 3. W edytorze Unity wybierz menu *Łąka Kwietna → Zbuduj grę (WebGL)*. Po kilku minutach gra trafi do `src/LakaKwietna.Server/wwwroot`. Unity można potem zamknąć.
-4. Uruchom serwer:
 
-   ```bash
-   dotnet run --project src/LakaKwietna.Server
-   ```
+## Opcja 1: gra tylko na tym komputerze
 
-5. Otwórz w przeglądarce **http://localhost:5276**.
+```bash
+dotnet run --project src/LakaKwietna.Server
+```
 
-Przy kolejnych uruchomieniach wystarczą kroki 4 i 5.
+Otwórz w przeglądarce **http://localhost:5276**. Każda karta przeglądarki to osobny gracz, więc grę można wypróbować samemu w dwóch kartach.
+
+## Opcja 2: gra z innymi komputerami w tej samej sieci
+
+```bash
+dotnet run --project src/LakaKwietna.Server --launch-profile siec
+```
+
+Sprawdź adres IP komputera z serwerem (`ipconfig`, wiersz „Adres IPv4”). Pozostali gracze otwierają **http://ADRES-IP:5276**, np. http://192.168.1.23:5276.
+
+## Opcja 3: gra z każdym przez internet
+
+Gracze spoza Twojej sieci łączą się przez darmowy tunel Cloudflare. Za pierwszym razem zainstaluj program `cloudflared`:
+
+```bash
+winget install --id Cloudflare.cloudflared
+```
+
+Uruchom serwer jak w opcji 1, a w drugim oknie konsoli wpisz:
+
+```bash
+cloudflared tunnel --url http://localhost:5276
+```
+
+Program wypisze adres w stylu **https://cos-losowego.trycloudflare.com**. Przez ten adres wchodzą wszyscy gracze. Komputer z serwerem musi być włączony przez całą grę, a adres zmienia się przy każdym uruchomieniu tunelu.
 
 ## Jak zagrać
 
 1. Wpisz nazwę, wybierz liczbę graczy i kliknij *Utwórz grę*.
 2. Pozostali gracze otwierają ten sam adres, wpisują kod gry i klikają *Dołącz*.
 3. Gospodarz klika *Rozpocznij grę*.
-
-Każda karta przeglądarki to osobny gracz, więc grę można wypróbować samemu w dwóch kartach.
-
-## Gra z innymi komputerami w tej samej sieci
-
-1. Uruchom serwer w profilu `siec`:
-
-   ```bash
-   dotnet run --project src/LakaKwietna.Server --launch-profile siec
-   ```
-
-2. Sprawdź adres IP komputera z serwerem (`ipconfig`, wiersz „Adres IPv4”). Pozostali gracze otwierają **http://ADRES-IP:5276**, np. http://192.168.1.23:5276.
 
 ## Testy
 
