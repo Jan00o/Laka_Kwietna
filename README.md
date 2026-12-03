@@ -1,54 +1,34 @@
-# Jak uruchomić grę
+# Klient Unity
 
-Potrzebne są .NET SDK 9 i Unity 6000.6.7f1 z modułem *Web Build Support*. Wszystkie polecenia wpisuje się w PowerShellu w katalogu głównym repozytorium (`D:\planszowka\LakaKwietna`).
+Projekt Unity 6 (6000.6.7f1) gry „Łąka Kwietna”, budowany jako WebGL. Jak zbudować i uruchomić całą grę, opisuje [README w katalogu głównym](../README.md).
 
-## 1. Zbuduj grę (raz i po każdej zmianie w kliencie)
+## Ważne przy pracy z projektem
 
-Jeśli w `src\LakaKwietna.Server\wwwroot` jest już folder `Build`, ten krok można pominąć.
+- Przed otwarciem projektu trzeba uruchomić `dotnet build` w katalogu głównym repozytorium. Kopiuje ono biblioteki `LakaKwietna.Core.dll` i `LakaKwietna.Contracts.dll` do `Assets/Plugins/LakaKwietna`. Po zmianach w `src/LakaKwietna.Core` trzeba je uruchomić jeszcze raz.
+- W trybie *Play* w edytorze gra nie połączy się z serwerem, bo połączenie idzie przez JavaScript przeglądarki. Grę sprawdza się po zbudowaniu, w przeglądarce.
+- Grę można też zbudować z linii poleceń, przy zamkniętym edytorze (ścieżkę do Unity trzeba dopasować):
 
-1. Zbuduj biblioteki wspólne. Polecenie kopiuje je też do projektu Unity:
+  ```powershell
+  & 'C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe' -batchmode -quit -projectPath client -buildTarget WebGL -executeMethod LakaKwietna.Client.EditorTools.WebGlBuild.BuildGame -logFile unity-build.log
+  ```
 
-   ```powershell
-   dotnet build
-   ```
+## Sceny
 
-2. Zbuduj grę WebGL. W edytorze Unity jest to menu *Łąka Kwietna → Zbuduj grę (WebGL)*. Można też z linii poleceń, przy zamkniętym edytorze (kilka minut):
-
-   ```powershell
-   & 'D:\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe' -batchmode -quit -projectPath client -buildTarget WebGL -executeMethod LakaKwietna.Client.EditorTools.WebGlBuild.BuildGame -logFile unity-build.log
-   ```
-
-## 2. Uruchom serwer
-
-Gra tylko na tym komputerze:
-
-```powershell
-dotnet run --project src/LakaKwietna.Server
-```
-
-Gra z innymi komputerami w tej samej sieci (ten sam router):
-
-```powershell
-dotnet run --project src/LakaKwietna.Server --launch-profile siec
-```
-
-Serwer działa, dopóki okno PowerShella jest otwarte. Wyłącza się go klawiszami Ctrl+C.
-
-## 3. Wejdź na adres
-
-| Kto | Adres |
+| Scena | Do czego służy |
 |---|---|
-| Na komputerze z serwerem | http://localhost:5276 |
-| Inni w tej samej sieci (tylko profil `siec`) | http://ADRES-IP:5276, np. http://192.168.1.23:5276 |
+| `Gra` | Cała gra: menu, lobby, rozgrywka i wyniki |
+| `Plansza` | Układanie kafelków i owadów bez serwera, w trybie *Play* w edytorze |
+| `TestPolaczenia` | Sprawdzenie połączenia z serwerem; build z menu *Łąka Kwietna → Zbuduj test połączenia (WebGL)* |
 
-Adres IP komputera z serwerem pokazuje polecenie `ipconfig`, w wierszu „Adres IPv4”. Przy pierwszym uruchomieniu w profilu `siec` Windows zapyta o zaporę: trzeba zaznaczyć „Sieci prywatne” i zezwolić.
+## Kod
 
-## 4. Zagraj
+| Katalog | Zawartość |
+|---|---|
+| `Assets/Scripts/Game` | Ekrany gry, połączenie z serwerem, plan tury |
+| `Assets/Scripts/Board` | Rysowanie łąki i sklepu, scena `Plansza` |
+| `Assets/Scripts/Network` | Połączenie z hubem SignalR przez JavaScript, test połączenia |
+| `Assets/Plugins/WebGL` | Wtyczki JavaScript: klient SignalR, pamięć karty i schowek |
+| `Assets/WebGLTemplates/LakaKwietna` | Strona HTML gry i biblioteka `@microsoft/signalr` |
+| `Assets/Editor` | Polecenia menu *Łąka Kwietna*: tworzenie scen i build WebGL |
 
-1. Wpisz nazwę, wybierz liczbę graczy i kliknij *Utwórz grę*.
-2. Pozostali gracze otwierają ten sam adres, wpisują kod gry i klikają *Dołącz*.
-3. Gospodarz klika *Rozpocznij grę*.
-
-Każda karta przeglądarki to osobny gracz, więc grę można wypróbować sam, otwierając dwie karty.
-
-Czy serwer działa, sprawdza adres http://localhost:5276/health.
+Dokładny opis kodu jest w [docs/09-przewodnik-po-kodzie.md](../docs/09-przewodnik-po-kodzie.md), w rozdziale 11.
