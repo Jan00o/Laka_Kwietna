@@ -1,24 +1,47 @@
-# Klient Unity
+# Klient Unity – jak uruchomić grę
 
-Projekt Unity 6 (6000.6.7f1) gry „Łąka Kwietna”, budowany jako WebGL. Jak zbudować i uruchomić całą grę, opisuje [README w katalogu głównym](../README.md).
+## Co trzeba pobrać
 
-## Ważne przy pracy z projektem
+- [.NET SDK 9](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [Unity Hub](https://unity.com/download), a w nim Unity w wersji **6000.6.7f1** z dodatkiem **Web Build Support**
+- [Git](https://git-scm.com/downloads)
 
-- Przed otwarciem projektu trzeba uruchomić `dotnet build` w katalogu głównym repozytorium. Kopiuje ono biblioteki `LakaKwietna.Core.dll` i `LakaKwietna.Contracts.dll` do `Assets/Plugins/LakaKwietna`. Po zmianach w `src/LakaKwietna.Core` trzeba je uruchomić jeszcze raz.
-- W trybie *Play* w edytorze gra nie połączy się z serwerem, bo połączenie idzie przez JavaScript przeglądarki. Grę sprawdza się po zbudowaniu, w przeglądarce.
-- Grę można też zbudować z linii poleceń, przy zamkniętym edytorze (ścieżkę do Unity trzeba dopasować):
+W Unity Hub trzeba się zalogować i aktywować darmową licencję *Personal*, inaczej gra się nie zbuduje.
 
-  ```powershell
-  & 'C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe' -batchmode -quit -projectPath client -buildTarget WebGL -executeMethod LakaKwietna.Client.EditorTools.WebGlBuild.BuildGame -logFile unity-build.log
-  ```
+## Przygotowanie (tylko za pierwszym razem)
 
-## Sceny
+Otwórz PowerShell i wpisz po kolei:
 
-| Scena | Do czego służy |
-|---|---|
-| `Gra` | Cała gra: menu, lobby, rozgrywka i wyniki |
-| `Plansza` | Układanie kafelków i owadów bez serwera, w trybie *Play* w edytorze |
-| `TestPolaczenia` | Sprawdzenie połączenia z serwerem; build z menu *Łąka Kwietna → Zbuduj test połączenia (WebGL)* |
+```powershell
+git clone https://github.com/Jan00o/LakaKwietna.git
+cd LakaKwietna
+dotnet build
+& 'C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe' -batchmode -quit -projectPath client -buildTarget WebGL -executeMethod LakaKwietna.Client.EditorTools.WebGlBuild.BuildGame -logFile unity-build.log
+```
+
+Ostatnie polecenie buduje grę i trwa kilka minut. Jeśli Unity jest zainstalowane w innym miejscu, popraw ścieżkę na początku polecenia.
+
+## Opcja 1: gra na jednym komputerze
+
+```powershell
+dotnet run --project src/LakaKwietna.Server
+```
+
+Wejdź w przeglądarce na **http://localhost:5276**. Każda karta przeglądarki to osobny gracz.
+
+## Opcja 2: serwer dla innych komputerów w tej samej sieci
+
+```powershell
+dotnet run --project src/LakaKwietna.Server --launch-profile siec
+```
+
+Gdy Windows zapyta o zaporę, kliknij *Zezwól*. Sprawdź adres komputera poleceniem `ipconfig` (wiersz „Adres IPv4”). Pozostali gracze wchodzą na **http://ADRES-IP:5276**, np. http://192.168.1.23:5276.
+
+## Gra
+
+Jedna osoba wpisuje nazwę i klika *Utwórz grę*. Pozostali wpisują kod gry i klikają *Dołącz*. Gdy wszyscy są w lobby, gospodarz klika *Rozpocznij grę*.
+
+Serwer wyłącza się klawiszami **Ctrl+C**.
 
 ## Kod
 
@@ -30,5 +53,3 @@ Projekt Unity 6 (6000.6.7f1) gry „Łąka Kwietna”, budowany jako WebGL. Jak 
 | `Assets/Plugins/WebGL` | Wtyczki JavaScript: klient SignalR, pamięć karty i schowek |
 | `Assets/WebGLTemplates/LakaKwietna` | Strona HTML gry i biblioteka `@microsoft/signalr` |
 | `Assets/Editor` | Polecenia menu *Łąka Kwietna*: tworzenie scen i build WebGL |
-
-Dokładny opis kodu jest w [docs/09-przewodnik-po-kodzie.md](../docs/09-przewodnik-po-kodzie.md), w rozdziale 11.
